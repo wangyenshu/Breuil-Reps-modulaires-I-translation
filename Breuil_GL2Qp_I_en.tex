@@ -1,0 +1,1508 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+
+% ---------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------
+\newcommand{\Fp}{\mathbf{F}_p}
+\newcommand{\Fpb}{\bar{\mathbf{F}}_p}
+\newcommand{\Flb}{\bar{\mathbf{F}}_\ell}
+\newcommand{\Qp}{\mathbf{Q}_p}
+\newcommand{\Qpb}{\bar{\mathbf{Q}}_p}
+\newcommand{\Zp}{\mathbf{Z}_p}
+\newcommand{\N}{\mathbf{N}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\kres}{\mathbf{F}}          % residue field of F
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Sp}{Sp}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\indG}{\ind_{KZ}^{G}}
+\newcommand{\indGL}{\ind_{\GL_2(\Zp)Z}^{\GL_2(\Qp)}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\smat}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\vr}{\vec{r}}
+\newcommand{\vz}{\vec{0}}
+\newcommand{\vp}{\vec{p}-\vec{1}}
+\newcommand{\twoheadto}{\twoheadrightarrow}
+\newcommand{\isoto}{\xrightarrow{\ \sim\ }}
+
+% ---------------------------------------------------------------
+% Statements carry the numbering of the original article
+% ---------------------------------------------------------------
+\newcommand{\thmlabel}{}
+\theoremstyle{plain}
+\newtheorem*{genthm}{\thmlabel}
+\theoremstyle{definition}
+\newtheorem*{gendef}{\thmlabel}
+\theoremstyle{remark}
+\newtheorem*{genrem}{\thmlabel}
+
+\newenvironment{thm}[2][]{%
+  \renewcommand{\thmlabel}{#2}%
+  \ifx\relax#1\relax\def\next{\genthm}\else\def\next{\genthm[#1]}\fi\next}%
+  {\endgenthm}
+\newenvironment{dfn}[2][]{%
+  \renewcommand{\thmlabel}{#2}%
+  \ifx\relax#1\relax\def\next{\gendef}\else\def\next{\gendef[#1]}\fi\next}%
+  {\endgendef}
+\newenvironment{rmk}[1]{%
+  \renewcommand{\thmlabel}{#1}\genrem}{\endgenrem}
+
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\TN}[1]{\footnote{[Translator's note] #1}}
+
+% ---------------------------------------------------------------
+\title[Modular and $p$-adic representations of $\GL_2(\Qp)$: I]%
+{On some modular and $p$-adic representations\\ of $\GL_2(\Qp)$: I}
+\author{Christophe Breuil}
+\address{CNRS et IHÉS, 35 route de Chartres, 91440 Bures-sur-Yvette, France}
+\email{breuil@ihes.fr}
+\thanks{I thank Alain Genestier for many discussions during the gestation of this article.}
+\date{Received: 26 June 2001; accepted in final form: 17 June 2002}
+\subjclass[2000]{11F33, 11F70, 11F80, 11F85}
+\keywords{supersingular representations, intertwinings}
+
+\begin{document}
+
+\begin{abstract}
+Let $p$ be a prime number and $F$ a complete local field with residue field
+of characteristic $p$. In 1993, Barthel and Livn\'e proved the existence of a
+new kind of $\Fpb$-representations of $\GL_2(F)$ that they called
+`supersingular' and on which one knows almost nothing. In this article, we
+determine all the supersingular representations of $\GL_2(\Qp)$ with their
+intertwinings. This classification shows a natural bijection between the set
+of isomorphism classes of supersingular representations of $\GL_2(\Qp)$ and
+the set of isomorphism classes of two-dimensional irreducible
+$\Fpb$-representations of $\Gal(\Qpb/\Qp)$.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\textit{Translator's note.} This is an English translation of
+C.~Breuil, ``Sur quelques repr\'esentations modulaires et $p$-adiques de
+$\GL_2(\Qp)$:~I'', \emph{Compositio Mathematica} \textbf{138} (2003),
+165--188. The abstract is the author's own English abstract. The numbering of
+sections, statements and displayed formulas is that of the original, and the
+notation has been kept unchanged. Remarks added in translation are marked
+``[Translator's note]''.
+\end{minipage}
+\end{center}
+
+\bigskip
+
+% ===============================================================
+\section{Introduction}
+% ===============================================================
+
+Let $p$ be a prime number, $F$ a local field complete for a discrete
+valuation with finite residue field of characteristic $p$, and $\bar F$ a
+separable closure of $F$. It is now known that, for $\ell\neq p$, there is a
+`natural' bijection between the isomorphism classes of smooth supercuspidal
+representations of $\GL_n(F)$ over $\Flb$ and the isomorphism classes of
+$n$-dimensional irreducible representations of $\Gal(\bar F/F)$ over $\Flb$
+\cite{Vi1}. One can even extend this correspondence so as to include the
+$n$-dimensional semisimple representations of $\Gal(\bar F/F)$ \cite{Vi1}.
+The next step is to look at the case $\ell=p$ and, since serious
+complications are expected, to restrict at first to $\GL_2$ and to
+$2$-dimensional Galois representations. The classification of the
+$2$-dimensional semisimple representations of $\Gal(\bar F/F)$ over $\Fpb$ in
+terms of Serre's fundamental characters \cite{Se3} is not difficult. A few
+years ago, Barthel and Livn\'e took on the task of determining all the smooth
+irreducible representations with central character of $\GL_2(F)$ over
+$\Fpb$. Besides the characters ($=$ the $1$-dimensional representations),
+they found principal series and special series, which they studied
+completely, and representations of a new type, which they called
+`supersingular' and set aside after proving that they were all quotients of
+compact inductions modulo the image of an endomorphism $T$ \cite{BL2} and that
+their smooth dual was zero (an unpublished result of Livn\'e). The aim of this
+article is to carry out the complete study of supersingular representations
+in the particular, but important, case where $F=\Qp$. Unlike the
+classification of principal or special series, the classification of the
+supersingular representations of $\GL_2(\Qp)$ then \emph{clearly} brings out
+a natural correspondence between these representations and the
+$2$-dimensional irreducible representations of $\Gal(\Qpb/\Qp)$ over $\Fpb$.
+
+Let $Z$ be the centre of $\GL_2(\Qp)$, $r$ an integer between $0$ and $p-1$,
+and $\Sym^r\Fpb^2$ the natural representation of $\GL_2(\Zp)$ (acting via
+$\GL_2(\Fp)$), which we extend to $\GL_2(\Zp)Z$ by sending $p$ to the
+identity. We denote by $\indGL\Sym^r\Fpb^2$ the $\Fpb$-vector space of
+functions $f\colon\GL_2(\Qp)\to\Sym^r\Fpb^2$ with compact support modulo $Z$
+such that $f(kg)=\Sym^r(k)\bigl(f(g)\bigr)$ ($g\in\GL_2(\Qp)$,
+$k\in\GL_2(\Zp)Z$), endowed with the usual left action of $\GL_2(\Qp)$. One
+can define on this space a certain injective $\GL_2(\Qp)$-equivariant
+endomorphism $T$ (see \S2.6) and consider, for $\lambda\in\Fpb$ and
+$\chi\colon\Qp^\times\to\Fpb^\times$ a smooth character, the various
+quotients
+\[
+\pi(r,\lambda,\chi)=\Bigl[\Bigl(\indGL\Sym^r\Fpb^2\Bigr)\Big/(T-\lambda)\Bigr]
+\otimes(\chi\circ\det),
+\]
+which are smooth and infinite-dimensional. In \cite{BL1} and \cite{BL2},
+Barthel and Livn\'e completely studied $\pi(r,\lambda,\chi)$ when
+$\lambda\neq0$. Here we look at the case $\lambda=0$.
+
+\begin{thm}[cf.\ Corollaries 4.1.1 and 4.1.4]{Theorem 1.1}
+For $r\in\{0,\dots,p-1\}$, the representations
+$\bigl(\indGL\Sym^r\Fpb^2\bigr)/(T)$ are irreducible.
+\end{thm}
+
+It follows from \cite{BL1} and \cite{BL2} that the supersingular
+representations of $\GL_2(\Qp)$ are exactly the representations
+$\pi(r,0,\chi)$, and that we have:
+
+\begin{thm}{Corollary 1.2}
+The smooth irreducible representations of $\GL_2(\Qp)$ over $\Fpb$ having a
+central character are the following representations:
+\begin{enumerate}
+\item[(i)] the $\chi\circ\det$, where $\chi\colon\Qp^\times\to\Fpb^\times$ is
+a smooth character,
+\item[(ii)] the $\Sp\otimes(\chi\circ\det)$, where $\chi$ is as in \textup{(i)}
+and $\Sp$ is the `special' representation defined in \cite{BL1},
+\item[(iii)] the $\pi(r,\lambda,\chi)$, where $\chi$ is as in \textup{(i)},
+$r\in\{0,\dots,p-1\}$ and $\lambda\in\Fpb\setminus\{-1,1\}$.
+\end{enumerate}
+\end{thm}
+
+Let $\omega$ be the mod $p$ cyclotomic character, viewed as a character of
+$\Qp^\times$ via the reciprocity isomorphism (normalized so that uniformizers
+correspond to geometric Frobenius elements), and let $\mu_{-1}$ be the unique
+unramified quadratic character of $\Qp^\times$. \emph{Unlike} what happens
+when $\lambda\neq0$, the $\pi(r,0,\chi)$ admit non-trivial intertwinings among
+themselves:
+
+\begin{thm}[cf.\ Corollary 4.1.5]{Theorem 1.3}
+The equivalences between supersingular representations of $\GL_2(\Qp)$ are
+the following \textup{(}$r\in\{0,\dots,p-1\}$ and
+$\chi\colon\Qp^\times\to\Fpb^\times$\textup{)}:
+\begin{align*}
+\pi(r,0,\chi)&\simeq\pi(r,0,\chi\mu_{-1})\\
+\pi(r,0,\chi)&\simeq\pi(p-1-r,0,\chi\omega^r)\\
+\pi(r,0,\chi)&\simeq\pi(p-1-r,0,\chi\omega^r\mu_{-1}).
+\end{align*}
+\end{thm}
+
+Let $\omega_2\colon I_p\to\Fpb^\times$ be Serre's fundamental character of
+level $2$, where $I_p$ is the inertia subgroup of $\Gal(\Qpb/\Qp)$, and for
+$s\in\{0,\dots,p\}$ denote by $\ind(\omega_2^s)$ the unique (irreducible)
+representation of $\Gal(\Qpb/\Qp)$ over $\Fpb$ with determinant $\omega^s$
+and such that $\ind(\omega_2^s)|_{I_p}\simeq\omega_2^s\oplus\omega_2^{ps}$. It
+is known that, for $r\in\{0,\dots,p-1\}$ and
+$\chi\colon\Qp^\times\to\Fpb^\times$, the representations
+$\rho(r,\chi)=\bigl(\ind(\omega_2^{r+1})\bigr)\otimes\chi$ have determinant
+$\omega^{r+1}\chi^2$ and exhaust the $2$-dimensional irreducible
+representations of $G_p$ over $\Fpb$, with the isomorphisms:
+\begin{align*}
+\rho(r,\chi)&\simeq\rho(r,\chi\mu_{-1})\\
+\rho(r,\chi)&\simeq\rho(p-1-r,\chi\omega^r)\\
+\rho(r,\chi)&\simeq\rho(p-1-r,\chi\omega^r\mu_{-1}).
+\end{align*}
+We deduce:
+
+\begin{thm}{Corollary 1.4}
+There exists a \textup{(}unique\textup{)} bijection between the isomorphism
+classes of supersingular representations of $\GL_2(\Qp)$ and the isomorphism
+classes of $2$-dimensional irreducible representations of $\Gal(\Qpb/\Qp)$
+over $\Fpb$ such that $\pi(r,0,\chi)$ corresponds to $\rho(r,\chi)$ for all
+$r\in\{0,\dots,p-1\}$ and every character $\chi$.
+\end{thm}
+
+The key result from which the two preceding theorems are deduced is the
+computation of the invariants of $\pi(r,0,\chi)$ under the pro-$p$-subgroup of
+the subgroup of $\GL_2(\Zp)$ of matrices that are upper triangular modulo $p$
+(Theorem 3.2.4 and Corollary 4.1.4). It is obtained by a descending induction
+on the `diameter', in the tree of $\SL_2(\Qp)$, of the support modulo $T$ of
+the functions $f$ lifting such invariants. It uses in an essential way the
+fact that we are working with $\Qp$, and it is false otherwise (there seem to
+be more invariants in general, cf.\ the final remark). One may therefore ask
+whether the analogues, for $F\neq\Qp$, of the representations $\pi(r,0,\chi)$
+are not in fact reducible when $F\neq\Qp$ (one would then have to study their
+irreducible quotient(s)). That said, one can still hope that Corollary 1.4
+always remains true, i.e.\ conjecture the existence, for every field $F$ as at
+the beginning, of a natural bijection between these irreducible quotients
+(i.e.\ between the isomorphism classes of supersingular representations of
+$\GL_2(F)$) and the isomorphism classes of $2$-dimensional irreducible
+representations of $\Gal(\bar F/F)$ over $\Fpb$.
+
+The article is organized as follows: Section 2 recalls the notation, formulas
+and results needed in the sequel; Section 3 contains two technical but
+elementary propositions from which one deduces the computation of the
+invariants of $\pi(r,0,\chi)$ under the pro-$p$-Iwahori; and the last section
+contains the proofs of the results of this introduction.
+
+Let us mention that the correspondence of statement 1.4 can be extended so as
+to include the $2$-dimensional semisimple representations of $\Gal(\Qpb/\Qp)$
+over $\Fpb$ (see the end of the article). The correspondence thus obtained is
+used in \cite{Br} to predict the reduction modulo $p$ of certain
+$2$-dimensional $p$-adic representations of $\Gal(\Qpb/\Qp)$ over $\Qpb$.
+
+Let us also mention that, since this article was written, Vign\'eras has
+obtained classification results for ``supersingular'' modules over the Hecke
+algebra of the pro-$p$-Iwahori (see, e.g., \cite{Vi2}).
+
+% ===============================================================
+\section{Preliminaries}
+% ===============================================================
+
+\para{2.1.}
+We fix an algebraic closure $\Fpb$ of $\Fp$ as well as an embedding of the
+residue field $\kres$ of $F$ into $\Fpb$. We denote by $q=p^f$ the cardinality
+of $\kres$, by $\cO$ the ring of integers of $F$, by $\varpi$ a uniformizer of
+$\cO$, and by $\val$ the $\varpi$-adic valuation on $F$ normalized by
+$\val(\varpi)=1$. We write $G=\GL_2(F)$, $K=\GL_2(\cO)$, $I$ for the Iwahori
+subgroup of $K$, $I(1)$ for the pro-$p$-subgroup of $I$, and $Z$ for the centre
+of $G$. Thus:
+\begin{align*}
+I&=\left\{\begin{pmatrix}a&b\\\varpi c&d\end{pmatrix},\quad
+a\in\cO^\times,\ d\in\cO^\times,\ b\in\cO,\ c\in\cO\right\},\\
+I(1)&=\left\{\begin{pmatrix}a&b\\\varpi c&d\end{pmatrix}\in I,\quad
+a\equiv d\equiv 1\ (\varpi)\right\},\\
+Z&=\left\{\begin{pmatrix}a&0\\0&a\end{pmatrix},\quad a\in F^\times\right\}.
+\end{align*}
+Finally, we set:
+\[
+\alpha=\begin{pmatrix}1&0\\0&\varpi\end{pmatrix},\qquad
+\beta=\begin{pmatrix}0&1\\\varpi&0\end{pmatrix}\qquad\text{and}\qquad
+w=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Recall that $\beta$ normalizes $I$ and $I(1)$ and that we have the Cartan
+decompositions:
+\begin{equation}\tag{1}
+G=\coprod_{n\in\N}KZ\alpha^{-n}KZ
+=\Bigl(\coprod_{n\in\N}IZ\alpha^{-n}KZ\Bigr)\coprod
+\Bigl(\coprod_{n\in\N}IZ\beta\alpha^{-n}KZ\Bigr).
+\end{equation}
+
+\para{2.2.}
+Let $\cA$ be the tree of $\SL_2(F)$ \cite{Se1}: its vertices are in
+equivariant bijection with the classes $G/KZ$ for the left action of $G$. We
+set $I_0=\{0\}$ and, if $n\in\Z_{>0}$,
+$I_n=\{[\lambda_0]+\varpi[\lambda_1]+\dots+\varpi^{n-1}[\lambda_{n-1}],\
+\lambda_i\in\kres\}\subset\cO$, where $[\cdot]$ denotes the multiplicative
+representative. For $n\in\N$ and $\lambda\in I_n$, we define:
+\[
+g^0_{n,\lambda}=\begin{pmatrix}\varpi^n&\lambda\\0&1\end{pmatrix},\qquad
+g^1_{n,\lambda}=\begin{pmatrix}1&0\\\varpi\lambda&\varpi^{n+1}\end{pmatrix}.
+\]
+We have $g^0_{0,0}=\Id$, $g^1_{0,0}=\alpha$ and:
+\begin{equation}\tag{2}
+\beta g^0_{n,\lambda}=g^1_{n,\lambda}w.
+\end{equation}
+We also have:
+\[
+IZ\alpha^{-n}KZ=\coprod_{\lambda\in I_n}g^0_{n,\lambda}KZ\qquad\text{and}\qquad
+IZ\beta\alpha^{-n}KZ=\coprod_{\lambda\in I_n}g^1_{n,\lambda}KZ.
+\]
+By (1), the $g^0_{n,\lambda}$ and $g^1_{n,\lambda}$ therefore form a system of
+representatives of $G/KZ$:
+\[
+G=\Bigl(\coprod_{n,\lambda}g^0_{n,\lambda}KZ\Bigr)\coprod
+\Bigl(\coprod_{n,\lambda}g^1_{n,\lambda}KZ\Bigr).
+\]
+For $n\in\N$, we set:
+\begin{align*}
+S^0_n&=IZ\alpha^{-n}KZ, & S^1_n&=IZ\beta\alpha^{-n}KZ,\\
+B^0_n&=\coprod_{m\leqslant n}S^0_m, & B^1_n&=\coprod_{m\leqslant n}S^1_m,\\
+S_n&=S^0_n\coprod S^1_n, & B_n&=B^0_n\coprod B^1_n.
+\end{align*}
+In particular $S_0=KZ\amalg\alpha KZ$. One can see that
+$S^0_n\amalg S^1_{n-1}$ (resp.\ $B^0_n\amalg B^1_{n-1}$) is the set of vertices
+of $\cA$ at distance $n$ (resp.\ less than or equal to $n$) from $KZ$ for the
+natural distance on $\cA$ (cf.\ \cite{Se1}). Likewise $S^1_n\amalg S^0_{n-1}$
+(resp.\ $B^1_n\amalg B^0_{n-1}$) is the set of vertices of $\cA$ at distance
+$n$ (resp.\ less than or equal to $n$) from $\alpha KZ$.
+
+\para{2.3.}
+Let $\sigma$ be a smooth representation of $KZ$ on a finite-dimensional
+$\Fpb$-vector space $V_\sigma$. We denote by $\indG\sigma$ the $\Fpb$-vector
+space of functions $f$ from $G$ to $V_\sigma$ with compact support modulo $Z$
+such that $f(kg)=\sigma(k)(f(g))$ ($g\in G$, $k\in KZ$), endowed with the left
+action of $G$: $(gf)(g')=f(g'g)$. These functions are automatically
+(uniformly) locally constant. As in \cite{BL2}, for $g\in G$ and $v\in
+V_\sigma$ we denote by $[g,v]$ the element of $\indG\sigma$ defined as follows:
+\begin{align*}
+[g,v](g')&=\sigma(g'g)\cdot v &&\text{if } g'\in KZg^{-1},\\
+[g,v](g')&=0 &&\text{if } g'\notin KZg^{-1}.
+\end{align*}
+We have $g([g',v])=[gg',v]$ and $[gk,v]=[g,\sigma(k)v]$ if $k\in KZ$.
+Moreover, every element of $\indG\sigma$ can be written as a finite sum
+$\sum_i[g_i,v_i]$ with $g_i\in G$ and $v_i\in V_\sigma$ \cite{BL2}. By
+\S2.2, one can always take the $g_i$ distinct in
+$\{g^0_{n,\lambda},\ n\in\N,\ \lambda\in I_n\}\cup
+\{g^1_{n,\lambda},\ n\in\N,\ \lambda\in I_n\}$. The above expression
+$\sum_i[g_i,v_i]$ is then unique. For $f\in\indG\sigma$, we call
+\emph{support} of $f$ the set of vertices $gKZ\in\cA$ such that
+$f(g^{-1})\neq0$ (this does not depend on the chosen representative $g$). We
+write $f\in S_n$ (resp.\ $B_n$, resp.\ $S^0_n$, resp.\ $S_n+S_{n-1}$, etc.)
+if the support of $f$ is contained in $S_n$ (resp.\ $B_n$, resp.\ $S^0_n$,
+resp.\ $S_n\amalg S_{n-1}$, etc.). In that case, one can write
+$f=\sum[g_i,v_i]$ with $v_i=0$ if $g_iKZ\notin S_n$ (resp.\ $B_n$, resp.\
+$S^0_n$, resp.\ $S_n\amalg S_{n-1}$, etc.).
+
+\para{2.4.}
+The Hecke algebra relative to $KZ$ and $\sigma$ is by definition
+$\End_G(\indG\sigma)$. By Frobenius reciprocity, it is identified with the
+convolution algebra of functions $\varphi\colon G\to\End_{\Fpb}(V_\sigma)$
+with compact support modulo $Z$ such that:
+\[
+\varphi(k_1gk_2)=\sigma(k_1)\circ\varphi(g)\circ\sigma(k_2)
+\]
+for $k_1,k_2\in KZ$ and $g\in G$ \cite{BL2}. Let $\varphi$ be such a function,
+$T$ the corresponding endomorphism of $\indG\sigma$, $g\in G$, $v\in V_\sigma$
+and $[g,v]$ the element defined in \S2.3. Then we have the formula (cf.\
+\cite{BL2}):
+\begin{equation}\tag{3}
+T([g,v])=\sum_{g'KZ\in G/KZ}\bigl[gg',\varphi(g'^{-1})(v)\bigr].
+\end{equation}
+We write $T(S_n)$ (resp.\ $T(S_n)+T(S_{n-1})$, etc.) for the sub-$\Fpb$-vector
+space of functions $T(f)$ with $f$ supported in $S_n$ (resp.\
+$S_n\amalg S_{n-1}$, etc.).
+
+\para{2.5.}
+We now assume that the support of $\varphi$ in $G$ is
+$KZ\alpha^{-1}KZ=KZ\alpha KZ$, and we set, for $\lambda\in\cO$,
+$w_\lambda=\smat{0&1\\1&-\lambda}\in K$. We have
+$KZ\alpha KZ=\bigl(\coprod_{\lambda\in I_1}g^0_{1,\lambda}KZ\bigr)\amalg\alpha KZ$
+(cf.\ \S2.2) and $(g^0_{1,\lambda})^{-1}=w\alpha^{-1}w_\lambda$
+($\lambda\in I_1$). We then deduce from formula (3):
+\begin{equation}\tag{4}
+T([g,v])=\sum_{\lambda\in I_1}\bigl[gg^0_{1,\lambda},
+\sigma(w)\varphi(\alpha^{-1})\sigma(w_\lambda)(v)\bigr]
++\bigl[g\alpha,\varphi(\alpha^{-1})(v)\bigr].
+\end{equation}
+For $0\leqslant m\leqslant n$, let $[\ ]_m\colon I_n\to I_m$ be the
+`truncation' maps which send $\sum_{i=0}^{n-1}\varpi^i[\lambda_i]$ to
+$\sum_{i=0}^{m-1}\varpi^i[\lambda_i]$ if $m\geqslant1$ and to $0$ if $m=0$.
+Note that, if $\lambda\in I_n$ and $\lambda'\in I_{n'}$, then
+$\lambda+\varpi^n\lambda'\in I_{n+n'}$ and
+$\lambda'+\varpi^{n'}\lambda\in I_{n+n'}$. In the system of representatives of
+\S2.2, formula (4) becomes explicitly:
+
+If $n\geqslant1$ and $\mu\in I_n$:
+\begin{align}
+T([g^0_{n,\mu},v])&=\sum_{\lambda\in I_1}\bigl[g^0_{n+1,\mu+\varpi^n\lambda},
+\sigma(w)\varphi(\alpha^{-1})\sigma(w_\lambda)(v)\bigr]+{}\notag\\
+&\quad+\bigl[g^0_{n-1,[\mu]_{n-1}},
+\sigma\bigl(ww_{([\mu]_{n-1}-\mu)/\varpi^{n-1}}\bigr)\varphi(\alpha^{-1})(v)\bigr],
+\tag{5}\\[4pt]
+T([g^1_{n,\mu},v])&=\sum_{\lambda\in I_1}\bigl[g^1_{n+1,\mu+\varpi^n\lambda},
+\varphi(\alpha^{-1})\sigma(w_\lambda w)(v)\bigr]+{}\notag\\
+&\quad+\bigl[g^1_{n-1,[\mu]_{n-1}},
+\sigma\bigl(w_{([\mu]_{n-1}-\mu)/\varpi^{n-1}}\bigr)\varphi(\alpha^{-1})
+\sigma(w)(v)\bigr].\tag{6}
+\end{align}
+If $n=0$:
+\begin{align}
+T([\Id,v])&=\sum_{\lambda\in I_1}\bigl[g^0_{1,\lambda},
+\sigma(w)\varphi(\alpha^{-1})\sigma(w_\lambda)(v)\bigr]
++\bigl[\alpha,\varphi(\alpha^{-1})(v)\bigr],\tag{7}\\[4pt]
+T([\alpha,v])&=\sum_{\lambda\in I_1}\bigl[g^1_{1,\lambda},
+\varphi(\alpha^{-1})\sigma(w_\lambda w)(v)\bigr]
++\bigl[\Id,\sigma(w)\varphi(\alpha^{-1})\sigma(w)(v)\bigr].\tag{8}
+\end{align}
+Of course, one passes from the formulas for $g^0_{n,\mu}$ to those for
+$g^1_{n,\mu}$ by applying $\beta$ to both sides of the $=$ sign and then using
+formula (2) and the fact that $w^2=\Id$.
+
+\para{2.6.}
+We now assume that $\sigma$ is one of the following representations
+$\sigma_{\vr}$: $\vr=(r_1,\dots,r_f)\in\{0,\dots,p-1\}^f$ and $\sigma_{\vr}$ is
+the unique representation of $KZ$ whose underlying space is
+\[
+V_{\sigma_{\vr}}=\bigl(\Sym^{r_1}\Fpb^2\bigr)\otimes_{\Fpb}
+\bigl(\Sym^{r_2}\Fpb^2\bigr)\otimes_{\Fpb}\cdots\otimes_{\Fpb}
+\bigl(\Sym^{r_f}\Fpb^2\bigr)
+\]
+such that $\sigma_{\vr}\smat{\varpi&0\\0&\varpi}=\Id$ and, if
+$\smat{a&b\\c&d}\in K$:
+\[
+\sigma_{\vr}\begin{pmatrix}a&b\\c&d\end{pmatrix}(v_1\otimes\dots\otimes v_f)
+=\begin{pmatrix}a&b\\c&d\end{pmatrix}v_1\otimes
+\begin{pmatrix}a^p&b^p\\c^p&d^p\end{pmatrix}v_2\otimes\dots\otimes
+\begin{pmatrix}a^q&b^q\\c^q&d^q\end{pmatrix}v_f
+\]
+where $K$ acts on $\Sym^{r_j}\Fpb^2$ via the natural action of $\GL_2(\kres)$
+on $\Fpb^2$ (note that the definition of the $\sigma_{\vr}$ involves the
+choice of $\varpi$).\TN{The exponent of the last factor is printed as $q$ in the
+original. Since $q=p^f$ and the factors are twisted by successive powers of
+Frobenius, the intended exponent is presumably $p^{f-1}$, as in Barthel--Livn\'e
+\cite{BL2}.} Up to twisting by characters, the $\sigma_{\vr}$ give all
+the smooth irreducible finite-dimensional representations of $KZ$ over $\Fpb$
+\cite{BL2}. In what follows we identify $\Sym^{r_j}\Fpb^2$ with the
+$\Fpb$-vector space
+$\bigoplus_{i=0}^{r_j}\Fpb\,x_j^{r_j-i}y_j^{i}$ of homogeneous polynomials of
+degree $r_j$ in the variables $x_j$ and $y_j$, with the left action of $K$
+given by:
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}x_j^{r_j-i}y_j^{i}
+=(ax_j+cy_j)^{r_j-i}(bx_j+dy_j)^{i}.
+\]
+
+\para{2.7.}
+By \cite{BL2}, there is a unique function
+$\varphi\colon G\to\End_{\Fpb}(V_{\sigma_{\vr}})$ supported in
+$KZ\alpha^{-1}KZ$ such that
+$\varphi(k_1\alpha^{-1}k_2)=\sigma_{\vr}(k_1)\circ\varphi(\alpha^{-1})\circ
+\sigma_{\vr}(k_2)$ ($k_1,k_2\in KZ$, $g\in G$) and
+$\varphi(\alpha^{-1})=U_{r_1}\otimes\dots\otimes U_{r_f}$, where
+$U_{r_j}\in\End_{\Fpb}(\Sym^{r_j}\Fpb^2)$ is defined by
+$U_{r_j}(x_j^{r_j-i}y_j^{i})=0$ if $i\neq r_j$ and
+$U_{r_j}(y_j^{r_j})=y_j^{r_j}$. We denote by $T$ the corresponding Hecke
+operator (cf.\ \S2.5) and, for $\lambda\in\Fpb$, by
+$\indG\sigma_{\vr}/(T-\lambda)$ the representation given by the cokernel of
+the injective $G$-equivariant morphism
+$\indG\sigma_{\vr}\xrightarrow{T-\lambda}\indG\sigma_{\vr}$. We also write, as
+in \cite{BL2}, $\vz=(0,\dots,0)$, $\vp=(p-1,\dots,p-1)$, and
+$\mu_\lambda\colon F^\times\to\Fpb^\times$ for the unramified character
+$\mu_\lambda(x)=\lambda^{\val(x)}$ ($\lambda\in\Fpb^\times$). The following
+theorem summarizes part of the results of \cite{BL1} and \cite{BL2}:
+
+\begin{thm}{Theorem 2.7.1}
+Let $\vr\in\{0,\dots,p-1\}^f$ and $\chi\colon F^\times\to\Fpb^\times$ a smooth
+character.
+\begin{enumerate}
+\item[(i)] Every irreducible quotient of
+$(\indG\sigma_{\vr})\otimes(\chi\circ\det)$ is an \textup{(}irreducible\textup{)}
+quotient of $\indG\sigma_{\vr}/(T-\lambda)\otimes(\chi\circ\det)$ for some
+$\lambda\in\Fpb$.
+\item[(ii)] If $\lambda\in\Fpb^\times$, then
+$\indG\sigma_{\vr}/(T-\lambda)\otimes(\chi\circ\det)$ is irreducible if and
+only if $(\vr,\lambda)\notin\{(\vz,\pm1),(\vp,\pm1)\}$.
+\item[(iii)] If $(\vr,\lambda)\in\{(\vz,\pm1),(\vp,\pm1)\}$, then
+$\indG\sigma_{\vr}/(T-\lambda)\otimes(\chi\circ\det)$ has length $2$, with
+semisimplification isomorphic to
+$(\chi\mu_\lambda\circ\det)\oplus\bigl(\Sp\otimes(\chi\mu_\lambda\circ\det)\bigr)$,
+where $\Sp$ is a smooth irreducible representation of $G$ called the
+`special' representation.
+\item[(iv)] The only equivalences between the irreducible representations in
+\textup{(ii)} and \textup{(iii)} are the following:
+$(\vr,\lambda)\notin\{(\vz,\pm1),(\vp,\pm1)\}$ \textup{(}with
+$\lambda\in\Fpb^\times$\textup{)} and:
+\begin{align*}
+\frac{\indG\sigma_{\vr}}{(T-\lambda)}\otimes(\chi\circ\det)&\simeq
+\frac{\indG\sigma_{\vr}}{(T+\lambda)}\otimes(\chi\mu_{-1}\circ\det),\\
+\frac{\indG\sigma_{\vp}}{(T-\lambda)}\otimes(\chi\circ\det)&\simeq
+\frac{\indG\sigma_{\vz}}{(T-\lambda)}\otimes(\chi\circ\det).
+\end{align*}
+\item[(v)] There are no equivalences between the irreducible representations
+in \textup{(ii)} and \textup{(iii)} and the irreducible quotients of
+$\indG\sigma_{\vr}/(T)\otimes(\chi\circ\det)$, for any values of $\vr$ and
+$\chi$.
+\end{enumerate}
+\end{thm}
+
+\begin{dfn}[\cite{BL2}]{Definition 2.7.2}
+(i) The representations
+\[
+\Sp\otimes(\chi\circ\det)
+\]
+are called \emph{special series}.
+
+(ii) The representations
+$\indG\sigma_{\vr}/(T-\lambda)\otimes(\chi\circ\det)$ for
+$\lambda\in\Fpb^\times$ and $(\vr,\lambda)\notin\{(\vz,\pm1),(\vp,\pm1)\}$ are
+called \emph{principal series}.
+
+(iii) The irreducible quotients of
+$\indG\sigma_{\vr}/(T)\otimes(\chi\circ\det)$ for
+$\vr\in\{0,\dots,p-1\}^f$ are called \emph{supersingular representations}.
+\end{dfn}
+
+In \cite{BL2} it is also proved that every smooth irreducible representation
+of $G$ over $\Fpb$ admitting a central character is either a character, or a
+special series, or a principal series, or a supersingular representation.
+Outside the case $F=\Qp$, which is the subject of this article, nothing is
+known (apart from their existence \cite{BL2}) about the irreducible quotients
+of $\indG\sigma_{\vr}/(T)$.
+
+% ===============================================================
+\section{Invariants under the pro-$p$-Iwahori}
+% ===============================================================
+
+We now assume $F=\Qp$ and $\varpi=p$. We fix $r\in\{0,\dots,p-1\}$ and write
+$\sigma_r$ instead of $\sigma_{\vr}$ for the representation of $KZ$ defined in
+\S2.6. We identify $V_{\sigma_r}=\Sym^r\Fpb^2$ with
+$\bigoplus_{i=0}^{r}\Fpb\,x^{r-i}y^i$ as in \S2.6. We also denote by
+$\varphi$ the function defined in \S2.7 and by $T$ the associated Hecke
+operator. In the basis $(x^{r-i}y^i)_{0\leqslant i\leqslant r}$,
+$\varphi(\alpha^{-1})$ is therefore given by the matrix:
+\[
+\begin{pmatrix}
+0&\cdots&\cdots&0\\
+\vdots&\ddots&\vdots&\vdots\\
+\vdots&\cdots&0&0\\
+0&\cdots&0&1
+\end{pmatrix}.
+\]
+
+\para{3.1.}
+
+\begin{thm}{Lemma 3.1.1}
+Let $v=\sum_{i=0}^rc_ix^{r-i}y^i\in\Sym^r\Fpb^2$ and $\lambda\in I_1$. We
+have:
+\begin{align}
+\sigma_r(w)\varphi(\alpha^{-1})\sigma_r(w_\lambda)(v)
+&=\Bigl(\sum_{i=0}^rc_i(-\lambda)^i\Bigr)x^r,\tag{9}\\
+\varphi(\alpha^{-1})\sigma_r(w_\lambda w)(v)
+&=\Bigl(\sum_{i=0}^rc_i(-\lambda)^{r-i}\Bigr)y^r.\tag{10}
+\end{align}
+\end{thm}
+
+\begin{proof}
+Computation.
+\end{proof}
+
+\begin{thm}{Corollary 3.1.2}
+Let $v\in\Sym^r\Fpb^2$ be such that
+\[
+\sigma_r(w)\varphi(\alpha^{-1})\sigma_r(w_\lambda)(v)=0\qquad
+\textup{(}\text{resp.\ }\varphi(\alpha^{-1})\sigma_r(w_\lambda w)(v)=0\textup{)}
+\]
+for all $\lambda\in I_1$. Then $v=0$.
+\end{thm}
+
+\begin{proof}
+We use 3.1.1 and the fact that, for $0\leqslant r\leqslant p-1$, the matrix
+\[
+\begin{pmatrix}
+1&0&\cdots&\cdots&0\\
+1&1&\cdots&\cdots&1\\
+1&2&2^2&\cdots&2^r\\
+\vdots&\vdots&\vdots&\vdots&\vdots\\
+1&r&r^2&\cdots&r^r
+\end{pmatrix}
+\]
+is invertible modulo $p$. One can also say that a polynomial of degree
+$\leqslant p-1$ which has $p$ zeros is zero.
+\end{proof}
+
+\begin{thm}{Corollary 3.1.3}
+The representation $\indG\sigma_r/(T)$ is infinite-dimensional.
+\end{thm}
+
+\begin{proof}
+Otherwise, there exists $N\gg0$ such that every $f\in\indG\sigma_r$ lies in
+$B_N+T(\indG\sigma_r)$. Taking $f=[g^0_{n,0},y^r]$ for $n>N$, we have
+$f-T(h)\in B_N$ for some $h\in\indG\sigma_r$. By the formulas of \S2.5 and
+Corollary 3.1.2, this implies that $h$ must be supported in $B_{n-1}$ and that
+the terms of $f-T(h)$ supported in $B_n$ must all be zero. An examination of
+formulas (5) and (9) shows that this is impossible.
+\end{proof}
+
+\begin{rmk}{Remark 3.1.4}
+In \cite{BL2} it is proved that $\indG\sigma_r$, as an $\Fpb[T]$-module, is
+free of infinite rank, which in particular implies the corollary above.
+\end{rmk}
+
+\begin{thm}{Lemma 3.1.5}
+Let $n\in\N$, $n\geqslant1$, $\mu\in I_{n-1}$, $c(X)\in\Fpb[X]$ of degree
+$\leqslant r$, and set $S^0_{-1}=S^1_0$ and $S^1_{-1}=S^0_0$. Then:
+\begin{align*}
+\sum_{\lambda\in I_1}c(\lambda)\bigl[g^0_{n,\mu+p^{n-1}\lambda},x^r\bigr]
+&\in T(S^0_{n-1})+S^0_{n-2},\\
+\sum_{\lambda\in I_1}c(\lambda)\bigl[g^1_{n,\mu+p^{n-1}\lambda},y^r\bigr]
+&\in T(S^1_{n-1})+S^1_{n-2}.
+\end{align*}
+\end{thm}
+
+\begin{proof}
+The second assertion follows from the first by applying $\beta$. If
+$c(X)=\sum_{i=0}^rc_iX^i$, then one checks from formulas (5), (7) and (9)
+that:
+\[
+\sum_{\lambda\in I_1}\bigl[g^0_{n,\mu+p^{n-1}\lambda},c(\lambda)x^r\bigr]
+-T\Bigl(\Bigl[g^0_{n-1,\mu},\sum_{i=0}^rc_i(-1)^ix^{r-i}y^i\Bigr]\Bigr)
+\in S^0_{n-2},
+\]
+whence the result.
+\end{proof}
+
+\begin{thm}{Lemma 3.1.6}
+Let $f\colon\Fp\to\Fpb$ be an arbitrary map. Then there exists a unique
+polynomial $c(X)\in\Fpb[X]$ of degree less than or equal to $p-1$ such that
+$c(\lambda)=f(\lambda)$ for all $\lambda\in\Fp$.
+\end{thm}
+
+\begin{proof}
+We have to find $(a_0,\dots,a_{p-1})\in\Fpb^{\,p}$ such that:
+\[
+\sum_{i=0}^{p-1}a_i\lambda^i=f(\lambda)\qquad\forall\lambda\in\Fp.
+\]
+Existence and uniqueness follow from the fact that the matrix
+\[
+\begin{pmatrix}
+1&0&\cdots&\cdots&0\\
+1&1&\cdots&\cdots&1\\
+1&2&2^2&\cdots&2^{p-1}\\
+\vdots&\vdots&\vdots&\vdots&\vdots\\
+1&p-1&(p-1)^2&\cdots&(p-1)^{p-1}
+\end{pmatrix}
+\]
+is invertible modulo $p$.
+\end{proof}
+
+\begin{thm}{Lemma 3.1.7}
+Let $i\in\{0,\dots,p-1\}$. We have:
+\begin{align*}
+\sum_{\lambda\in\Fp}\lambda^i&=0\quad\text{if}\quad i\neq p-1,\\
+\sum_{\lambda\in\Fp}\lambda^i&=-1\quad\text{if}\quad i=p-1.
+\end{align*}
+\end{thm}
+
+\begin{proof}
+Trivial.
+\end{proof}
+
+\begin{thm}{Lemma 3.1.8}
+Let $(\lambda_0,\lambda_1,\lambda_2)\in\Fp^3$. Then:
+\begin{multline*}
+[\lambda_0]+p[\lambda_1]+p^2[\lambda_2]+1\\
+\equiv[\lambda_0+1]
++p\Bigl[\lambda_1+\frac{\lambda_0^p+1-(\lambda_0+1)^p}{p}\Bigr]
++p^2\bigl[\lambda_2+P_{\lambda_0}(\lambda_1)\bigr]\quad(p^3)
+\end{multline*}
+where $P_{\lambda_0}(X)$ is a polynomial of degree $p-1$ with leading
+coefficient $-(\lambda_0^p+1-(\lambda_0+1)^p)/p$.
+\end{thm}
+
+\begin{proof}
+Computation with Witt vectors, $W(\Fp)=\Zp$. See for instance \cite{Se2}.
+\end{proof}
+
+\para{3.2.}
+We define $X^0_0=[\Id,x^r]$, $X^1_0=[\alpha,y^r]$ and, if $n\in\Z_{>0}$:
+\begin{align*}
+X^0_n&=\sum_{\mu\in I_{n-1}}\sum_{\lambda\in I_1}\lambda^{r+1}
+\bigl[g^0_{n,\mu+p^{n-1}\lambda},x^r\bigr],\\
+X^1_n&=\sum_{\mu\in I_{n-1}}\sum_{\lambda\in I_1}\lambda^{r+1}
+\bigl[g^1_{n,\mu+p^{n-1}\lambda},y^r\bigr].
+\end{align*}
+We have $X^0_n\in S^0_n$, $X^1_n\in S^1_n$ and $\beta X^0_n=X^1_n$ for all
+$n\in\N$. If $\smat{a&b\\c&d}\in KZ$ and $v\in\Sym^r\Fpb^2$, we write
+$\smat{a&b\\c&d}v$ for $\sigma_r\smat{a&b\\c&d}(v)$.
+
+\begin{thm}{Proposition 3.2.1}
+Assume $r\leqslant p-2$ and adopt the conventions $S^0_{-1}=S^1_0$,
+$S^1_{-1}=S^0_0$ and $S_{-1}=S_0$. Let $n\in\Z_{>0}$ and let $f_n$ be an
+element of $\indG\sigma_r$ such that $f_n\in S_n$ and
+$gf_n-f_n\in T(\indG\sigma_r)+B_{n-1}$ for all $g\in I(1)$. Then:
+\begin{enumerate}
+\item[(i)] $gf_n-f_n\in T(S_{n-1})+S_{n-2}$ for all $g\in I(1)$;
+\item[(ii)] there exists $(c^0,c^1)\in\Fpb^2$ such that
+$f_n-c^0X^0_n-c^1X^1_n\in T(S_{n-1})+S_{n-2}$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(i) Since $gf_n-f_n\in S_n$ for $g\in I(1)$, by looking at the supports of the
+functions, and by Corollary 3.1.2 and the formulas of \S2.5, we see that we
+must have $gf_n-f_n\in T(B_{n-1})+B_{n-1}$ for all $g\in I(1)$. Since
+$T(B_{n-2})\subset B_{n-1}$ if $n\geqslant2$, we have
+$gf_n-f_n\in T(S_{n-1})+B_{n-1}$. Looking at the supports again, this implies
+$gf_n-f_n\in T(S_{n-1})+S_{n-2}$.
+
+(ii) We write $f_n=f^0_n+f^1_n$, where $f^0_n$ is supported in $S^0_n$ and
+$f^1_n$ in $S^1_n$. Since $I(1)$ preserves $S^0_n$ and $S^1_n$, and since
+$T(S^0_{n-1})\subset S^0_n\cup S^0_{n-2}$ and
+$T(S^1_{n-1})\subset S^1_n\cup S^1_{n-2}$, we have
+$gf^0_n-f^0_n\in T(S^0_{n-1})+S^0_{n-2}$ and
+$gf^1_n-f^1_n\in T(S^1_{n-1})+S^1_{n-2}$ for all $g\in I(1)$. It is therefore
+enough to show that $f^0_n-c^0X^0_n\in T(S^0_{n-1})+S^0_{n-2}$ for some
+$c^0\in\Fpb$, the analogous equality for $f^1_n$ being deduced by the same
+argument applied to $\beta^{-1}f^1_n$, noting that $\beta^{-1}$ normalizes
+$I(1)$. So we write $f^0_n=\sum_{\lambda\in I_n}[g^0_{n,\lambda},v_\lambda]$
+with $v_\lambda\in\Sym^r\Fpb^2$. A computation gives (using 3.1.8):
+\begin{align*}
+\begin{pmatrix}1&p^n\\0&1\end{pmatrix}[g^0_{n,\lambda},v_\lambda]
+-[g^0_{n,\lambda},v_\lambda]
+&=\Bigl[g^0_{n,\lambda},\begin{pmatrix}1&1\\0&1\end{pmatrix}v_\lambda
+-v_\lambda\Bigr],\\
+\begin{pmatrix}1&p^{n-1}\\0&1\end{pmatrix}[g^0_{n,\lambda},v_\lambda]
+-[g^0_{n,\lambda_{+1}},v_{\lambda_{+1}}]
+&=\left[g^0_{n,\lambda_{+1}},
+\begin{pmatrix}1&\dfrac{\lambda_{n-1}^p+1-(\lambda_{n-1}+1)^p}{p}\\[6pt]
+0&1\end{pmatrix}v_\lambda-v_{\lambda_{+1}}\right]
+\end{align*}
+where:
+\[
+\lambda_{+1}=[\lambda_0]+p[\lambda_1]+\dots+p^{n-1}[\lambda_{n-1}+1]
+\]
+if:
+\[
+\lambda=[\lambda_0]+p[\lambda_1]+\dots+p^{n-1}[\lambda_{n-1}]\qquad
+(\lambda_i\in\Fp).
+\]
+By 3.1.1 and the hypothesis, we must therefore have, for all
+$\lambda\in I_n$:
+\begin{gather}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}v_\lambda-v_\lambda\in\Fpb\,x^r,
+\tag{11}\\[4pt]
+\begin{pmatrix}1&\dfrac{\lambda_{n-1}^p+1-(\lambda_{n-1}+1)^p}{p}\\[6pt]
+0&1\end{pmatrix}v_\lambda-v_{\lambda_{+1}}\in\Fpb\,x^r.\tag{12}
+\end{gather}
+Relation (11) implies $v_\lambda\in\Fpb\,x^r+\Fpb\,x^{r-1}y$ and, writing
+$v_\lambda=c_\lambda x^r+d_\lambda x^{r-1}y$, relation (12) implies:
+\[
+\Bigl(c_\lambda-c_{\lambda_{+1}}
++d_\lambda\frac{\lambda_{n-1}^p+1-(\lambda_{n-1}+1)^p}{p}\Bigr)x^r
++(d_\lambda-d_{\lambda_{+1}})x^{r-1}y\in\Fpb\,x^r.
+\]
+Hence $d_\lambda-d_{\lambda_{+1}}=0$, and $d_\lambda$ depends only on
+$[\lambda]_{n-1}$ and not on $\lambda_{n-1}$. Let us fix $[\lambda]_{n-1}$ and
+write $d_\lambda=d_{[\lambda]_{n-1}}$ and
+$c_\lambda=c_{[\lambda]_{n-1}}(\lambda_{n-1})$, which we view as a polynomial
+in $\lambda_{n-1}$ of degree $\leqslant p-1$ by Lemma 3.1.6. Formulas (5), (9)
+and the preceding computation show that
+\[
+c_{[\lambda]_{n-1}}(\lambda_{n-1})-c_{[\lambda]_{n-1}}(\lambda_{n-1}+1)
++d_{[\lambda]_{n-1}}\frac{\lambda_{n-1}^p+1-(\lambda_{n-1}+1)^p}{p}
+\]
+is a polynomial in $\lambda_{n-1}$ of degree $r$. Since
+$c_{[\lambda]_{n-1}}(\lambda_{n-1})-c_{[\lambda]_{n-1}}(\lambda_{n-1}+1)$ is a
+polynomial in $\lambda_{n-1}$ of degree $\leqslant p-2$ and since
+$r\leqslant p-2$,
+\[
+d_{[\lambda]_{n-1}}\frac{\lambda_{n-1}^p+1-(\lambda_{n-1}+1)^p}{p}
+\]
+must also have degree $\leqslant p-2$, which forces $d_{[\lambda]_{n-1}}=0$.
+Hence $c_{[\lambda]_{n-1}}(\lambda_{n-1})-c_{[\lambda]_{n-1}}(\lambda_{n-1}+1)$
+must have degree $\leqslant r$, which forces
+$c_{[\lambda]_{n-1}}(\lambda_{n-1})$ to have degree $\leqslant r+1$. Changing
+notation, we can therefore write:
+\[
+f^0_n=\sum_{\mu\in I_{n-1}}\sum_{\lambda\in I_1}
+\bigl[g^0_{n,\mu+p^{n-1}\lambda},c_\mu(\lambda)x^r\bigr]
+\]
+with $c_\mu(X)\in\Fpb[X]$ of degree $\leqslant r+1$. Modulo
+$T(S^0_{n-1})+S^0_{n-2}$, we may assume $c_\mu(\lambda)=c_\mu\lambda^{r+1}$ by
+Lemma 3.1.5, where $c_\mu\in\Fpb$ depends only on $\mu$. Hence:
+\[
+f^0_n-\sum_{\mu\in I_{n-1}}c_\mu\sum_{\lambda\in I_1}\lambda^{r+1}
+\bigl[g^0_{n,\mu+p^{n-1}\lambda},x^r\bigr]\in T(S^0_{n-1})+S^0_{n-2}
+\]
+and we may replace $f^0_n$ by the double sum. It remains to show that $c_\mu$
+is independent of $\mu$. Let $\mu\in I_{n-1}$; the terms in
+$\smat{1&\mu\\0&1}f^0_n-f^0_n$ supported in the classes
+$KZ(g^0_{n,\mu+p^{n-1}\lambda})^{-1}$ for $\lambda\in I_1$ are:
+\[
+(c_0-c_\mu)\sum_{\lambda\in I_1}\lambda^{r+1}
+[g^0_{n,\mu+p^{n-1}\lambda},x^r].
+\]
+But the condition
+$\smat{1&\mu\\0&1}f^0_n-f^0_n\in T(S^0_{n-1})+S^0_{n-2}$ implies (formulas (5)
+and (9)) that $(c_0-c_\mu)\lambda^{r+1}$ has degree $r$ in $\lambda$, which
+forces $c_0=c_\mu$. Since this must hold for all $\mu\in I_{n-1}$, we see that
+the constant $c^0=c_\mu$ works.
+\end{proof}
+
+\begin{rmk}{Remark 3.2.2}
+For $r=p-1$, there is a statement analogous to 3.2.1, provided one replaces
+$X^0_n$ (resp.\ $X^1_n$) by $\sum_{\lambda\in I_n}[g^0_{n,\lambda},x^{p-2}y]$
+(resp.\ $\sum_{\lambda\in I_n}[g^1_{n,\lambda},xy^{p-2}]$). We shall not need
+it.
+\end{rmk}
+
+\begin{thm}{Proposition 3.2.3}
+Assume $r\leqslant p-2$ and let $f\in\indG\sigma_r$ be such that
+$gf-f\in T(\indG\sigma_r)$ for all $g\in I(1)$. Then
+$f\in T(\indG\sigma_r)+B_1$.
+\end{thm}
+
+\begin{proof}
+Let $n\in\N$ be maximal such that $S_n\cap\Supp(f)\neq\emptyset$. We assume
+$n\geqslant2$, since otherwise we are done, and we first treat the case
+$n\geqslant3$. We write $f=\sum_{i=0}^nf_i$, where $f_i$ is supported in
+$S_i$. We have:
+\[
+g(f_n)-f_n+g(f_{n-1})-f_{n-1}+g(f_{n-2})-f_{n-2}\in T(B_{n-1})+B_{n-3}.
+\]
+By examining the supports, we see that $g(f_n)-f_n\in T(B_{n-1})+B_{n-1}$ and
+$g(f_{n-1})-f_{n-1}\in T(B_{n-2})+B_{n-2}$ for all $g\in I(1)$. By (ii) of
+Proposition 3.2.1 applied to $f_n$, after modifying $f_{n-2}$ if necessary, we
+may assume $f_n=c^0X^0_n+c^1X^1_n$. By (i) of Proposition 3.2.1 applied to
+$f_{n-1}$, we have $g(f_{n-1})-f_{n-1}\in T(S_{n-2})+S_{n-3}$, whence:
+\begin{equation}\tag{13}
+g(f_n)-f_n+g(f_{n-2})-f_{n-2}\in T(B_{n-1})+B_{n-3}.
+\end{equation}
+Let $\lambda=[\lambda_0]+p[\lambda_1]+\dots+p^{n-1}[\lambda_{n-1}]\in I_n$. A
+computation gives:
+\[
+\begin{pmatrix}1&p^{n-2}\\0&1\end{pmatrix}g^0_{n,\lambda}
+=g^0_{n,\tilde\lambda}\begin{pmatrix}1&*\\0&1\end{pmatrix}
+\]
+where $*\in\Zp$ and:
+\[
+\tilde\lambda=[\lambda_0]+p[\lambda_1]+\dots+p^{n-2}[\lambda_{n-2}+1]
++p^{n-1}\Bigl[\lambda_{n-1}
++\frac{\lambda_{n-2}^p+1-(\lambda_{n-2}+1)^p}{p}\Bigr]
+\]
+(cf.\ Lemma 3.1.8). Hence, changing notation:
+\[
+\begin{pmatrix}1&p^{n-2}\\0&1\end{pmatrix}X^0_n-X^0_n
+=\sum_{\mu\in I_{n-1}}\sum_{\lambda\in I_1}c_\mu(\lambda)
+\bigl[g^0_{n,\mu+p^{n-1}\lambda},x^r\bigr]
+\]
+where:
+\[
+c_\mu(X)=\Bigl(X-\frac{(\mu_{n-2}-1)^p+1-\mu_{n-2}^p}{p}\Bigr)^{r+1}
+-X^{r+1}\in\Fp[X]
+\]
+if $\mu=[\mu_0]+p[\mu_1]+\dots+p^{n-2}[\mu_{n-2}]$. From formulas (5), (9) and
+Lemma 3.1.7 we deduce:
+\[
+\begin{pmatrix}1&p^{n-2}\\0&1\end{pmatrix}X^0_n-X^0_n-Y\in T(S^0_{n-1})
+\]
+where:
+\begin{align}
+Y&=(-1)^r(r+1)\sum_{\mu\in I_{n-1}}
+\frac{(\mu_{n-2}-1)^p+1-\mu_{n-2}^p}{p}
+\bigl[g^0_{n-2,[\mu]_{n-2}},(\mu_{n-2}x+y)^r\bigr]\notag\\
+&=(-1)^r(r+1)\sum_{\mu\in I_{n-2}}\Bigl[g^0_{n-2,\mu},
+\sum_{\lambda\in\Fp}\frac{(\lambda-1)^p+1-\lambda^p}{p}(\lambda x+y)^r\Bigr],
+\notag\\
+&=(-1)^r(r+1)\sum_{\mu\in I_{n-2}}\bigl[g^0_{n-2,\mu},y^r+x(*)\bigr],
+\tag{14}
+\end{align}
+$*$ being a homogeneous polynomial in $x$ and $y$ of degree $r-1$ (zero if
+$r=0$). Applying (13) to $g=\smat{1&p^{n-2}\\0&1}$, we therefore have:
+\[
+c^0Y+\begin{pmatrix}1&p^{n-2}\\0&1\end{pmatrix}f_{n-2}-f_{n-2}
+\in T(B_{n-1})+B_{n-3}+S^1_n.
+\]
+An examination of the supports shows (via Corollary 3.1.2) that in fact:
+\[
+c^0Y+\begin{pmatrix}1&p^{n-2}\\0&1\end{pmatrix}f_{n-2}-f_{n-2}
+\in T(S^1_{n-1})+T(B_{n-3})+B_{n-3}+S^1_n.
+\]
+The terms supported in the classes $KZ(g^0_{n-2,\mu})^{-1}$
+($\mu\in I_{n-2}$) that appear on the right-hand side come from
+$T(S^0_{n-3})\subset T(B_{n-3})$. Formulas (5) and (8) (together with
+Lemma 3.1.1) show that they are sums of $[g^0_{n-2,\mu},v_\mu]$ with $v_\mu$
+in $\Fpb\,x^r$. On the left-hand side, the terms supported in
+$KZ(g^0_{n-2,\mu})^{-1}$ coming from $\smat{1&p^{n-2}\\0&1}f_{n-2}-f_{n-2}$
+are of the form:
+\[
+\begin{pmatrix}1&p^{n-2}\\0&1\end{pmatrix}\bigl[g^0_{n-2,\mu},v_\mu\bigr]
+-\bigl[g^0_{n-2,\mu},v_\mu\bigr]
+=\Bigl[g^0_{n-2,\mu},\begin{pmatrix}1&1\\0&1\end{pmatrix}v_\mu-v_\mu\Bigr]
+\]
+with $v_\mu$ in $\bigoplus_{i=0}^r\Fpb\,x^{r-i}y^i$. Suppose $r\geqslant1$;
+then $\smat{1&1\\0&1}v_\mu-v_\mu\in\bigoplus_{i=0}^{r-1}\Fpb\,x^{r-i}y^i$. The
+$[g^0_{n-2,\mu},v_\mu]$ appearing in $c^0Y$ must therefore also satisfy
+$v_\mu\in\bigoplus_{i=0}^{r-1}\Fpb\,x^{r-i}y^i$. Formula (14) forces $c^0=0$.
+Now suppose $r=0$. A computation shows that then
+$\smat{1&p^{n-2}\\0&1}f_{n-2}-f_{n-2}=0$, and that
+$Y=T([\Id,1])-[\alpha,1]$ if $n=3$ and
+$Y=T\bigl(\sum_{\mu\in I_{n-3}}[g^0_{n-3,\mu},1]\bigr)$ if $n\geqslant4$. This
+gives no information on $c^0$. We then let
+$\smat{1&p^{n-3}\\0&1}\in I(1)$ act. A computation analogous to (14), using
+Lemmas 3.1.8 and 3.1.7, shows that
+$\smat{1&p^{n-3}\\0&1}X^0_n-X^0_n-Y\in T(S^0_{n-1})$, where:
+\[
+Y=\sum_{\mu\in I_{n-2}}\frac{(\mu_{n-3}-1)^p+1-\mu_{n-3}^p}{p}
+[g^0_{n-2,\mu},1]
+=\sum_{\mu\in I_{n-3}}\sum_{\lambda\in I_1}
+\frac{(\lambda-1)^p+1-\lambda^p}{p}[g^0_{n-2,\mu+p^{n-3}\lambda},1]
+\]
+and
+\[
+c^0Y+\begin{pmatrix}1&p^{n-3}\\0&1\end{pmatrix}f_{n-2}-f_{n-2}
+\in T(S^1_{n-1})+T(B_{n-3})+B_{n-3}+S^1_n.
+\]
+Let us write:
+\[
+f_{n-2}=\sum_{\mu\in I_{n-3}}\sum_{\lambda\in I_1}c_\mu(\lambda)
+[g^0_{n-2,\mu+p^{n-3}\lambda},1]+f^1_{n-2}
+\]
+with $c_\mu(X)\in\Fpb[X]$ of degree $\leqslant p-1$ (Lemma 3.1.6) and
+$f^1_{n-2}\in S^1_{n-2}$. We therefore obtain:
+\begin{multline*}
+\sum_{\mu\in I_{n-3}}\sum_{\lambda\in I_1}
+\Bigl(c^0\frac{(\lambda-1)^p+1-\lambda^p}{p}
++c_\mu(\lambda-1)-c_\mu(\lambda)\Bigr)
+[g^0_{n-2,\mu+p^{n-3}\lambda},1]\\
+\in T(B^0_{n-3})+B_{n-3}+S^1_n+S^1_{n-2}.
+\end{multline*}
+An examination of the supports and formula (5) show that the polynomial
+\[
+c^0\frac{(X-1)^p+1-X^p}{p}+c_\mu(X-1)-c_\mu(X)=-c^0X^{p-1}+P(X),
+\]
+where $P(X)$ has degree $\leqslant p-2$, must be constant. This again forces
+$c^0=0$. Finally, in all cases we have $c^0=0$ and
+$f=c^1X^1_n+f_{n-1}+f_{n-2}+\text{etc.}$ Applying the preceding argument to
+$\beta^{-1}f$ (which still satisfies
+$g\beta^{-1}f-\beta^{-1}f\in T(\indG\sigma_r)$ for all $g\in I(1)$, since
+$\beta^{-1}$ normalizes $I(1)$), we likewise obtain $c^1=0$, whence $f_n=0$.
+By descending induction on the support of $f$ modulo the image of $T$, we are
+thus reduced to the case $n=2$. As before, we then write $f=f_2+f_1+f_0$ with,
+for all $g\in I(1)$:
+\[
+g(f_2)-f_2+g(f_1)-f_1+g(f_0)-f_0\in T(B_1).
+\]
+By (ii) of Proposition 3.2.1 applied to $f_2$, after modifying $f_0$ if
+necessary, we may assume $f_2=c^0X^0_2+c^1X^1_2$. The same computation as for
+$n\geqslant3$ gives $\smat{1&1\\0&1}X^0_2-X^0_2-Y\in T(S^0_1)$, where
+$Y=(-1)^r(r+1)[\Id,y^r+x(*)]$, $*$ being a homogeneous polynomial in $x$ and
+$y$ of degree $r-1$ (zero if $r=0$). We thus have:
+\[
+c^0Y+\begin{pmatrix}1&1\\0&1\end{pmatrix}f_1-f_1
++\begin{pmatrix}1&1\\0&1\end{pmatrix}f_0-f_0\in T(S^1_1)+T(S_0)+S^1_2.
+\]
+The terms supported in the class $KZ$ that appear on the right-hand side come
+from $T(S^1_0)\subset T(S_0)$, and their sum is again of the form
+$\lambda[\Id,x^r]$ for some $\lambda\in\Fpb$. The terms supported in the class
+$KZ$ that appear on the left-hand side come from $Y$ and from
+$\smat{1&1\\0&1}f_0-f_0$. For $\smat{1&1\\0&1}f_0-f_0$, their sum is of the
+form $[\Id,v]$ with $v\in\bigoplus_{i=0}^{r-1}\Fpb\,x^{r-i}y^i$, and the same
+argument as in the case $n\geqslant3$ for $r\neq0$ gives $c^0=0$, then $c^1=0$,
+which completes the proof in this case. There remains the case $r=0$; but a
+computation shows that $\smat{1&1\\0&1}[g^1_{1,\lambda},1]-[g^1_{1,\lambda},1]=0$
+for all $\lambda\in I_1$. Hence $\smat{1&1\\0&1}f_1-f_1$ is supported in
+$S^0_1$. Since in this case $\smat{1&1\\0&1}f_0-f_0=0$, we obtain
+$c^0Y\in T(S^1_1)+T(S_0)+S^1_2+S^0_1$ with $Y=[\Id,1]$. A careful examination
+of the supports shows that this implies $c^0=0$, and then $c^1=0$ by replacing
+$f$ with $\beta^{-1}f$. This completes the proof.
+\end{proof}
+
+\begin{thm}{Theorem 3.2.4}
+Assume $r\leqslant p-2$ and denote by $\cl{[\Id,x^r]}$
+\textup{(}resp.\ $\cl{[\alpha,y^r]}$\textup{)} the image of $[\Id,x^r]$
+\textup{(}resp.\ $[\alpha,y^r]$\textup{)} in $\indG\sigma_r/(T)$. We have:
+\[
+\Bigl(\frac{\indG\sigma_r}{T(\indG\sigma_r)}\Bigr)^{I(1)}
+=\Fpb\,\cl{[\Id,x^r]}\oplus\Fpb\,\cl{[\alpha,y^r]}.
+\]
+\end{thm}
+
+\begin{proof}
+First, it is clear that the family $(\cl{[\Id,x^r]},\cl{[\alpha,y^r]})$ is
+free over $\Fpb$ (no linear combination of $[\Id,x^r]$ and $[\alpha,y^r]$ can
+lie in the image of $T$, for reasons of support). Let $f\in\indG\sigma_r$ be
+such that $gf-f\in T(\indG\sigma_r)$ for all $g\in I(1)$. By
+Proposition 3.2.3, after modifying $f$ by an element of the image of $T$, we
+may assume that $f$ is supported in $B_1$. By Proposition 3.2.1, after
+modifying $f$ again by such an element, we can write:
+\[
+f=c^0X^0_1+c^1X^1_1+[\Id,v^0]+[\alpha,v^1]
+\]
+where $(c^0,c^1)\in\Fpb^2$ and $(v^0,v^1)\in V_{\sigma_r}^2$. A computation
+using formulas (7) and (9) gives:
+\begin{align*}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}X^0_1-X^0_1
+&=\sum_{\lambda\in I_1}\bigl((\lambda-1)^{r+1}-\lambda^{r+1}\bigr)
+[g^0_{1,\lambda},x^r]\\
+&=T\Bigl(\Bigl[\Id,(-1)^{r+1}\sum_{i=0}^r\binom{r+1}{i}x^{r-i}y^i\Bigr]\Bigr)
+-\bigl[\alpha,(-1)^{r+1}(r+1)y^r\bigr].
+\end{align*}
+By hypothesis, $\smat{1&1\\0&1}f-f\in T(S_0)$. Since
+$\smat{1&1\\0&1}[\alpha,v^1]-[\alpha,v^1]=0$, we obtain:
+\[
+-c^0\bigl[\alpha,(-1)^{r+1}(r+1)y^r\bigr]
++\begin{pmatrix}1&1\\0&1\end{pmatrix}c^1X^1_1-c^1X^1_1
++\Bigl[\Id,\begin{pmatrix}1&1\\0&1\end{pmatrix}v^0-v^0\Bigr]=T(f_0)
+\]
+where $f_0=[\Id,w^0]+[\alpha,w^1]\in S_0$ ($(w^0,w^1)\in V_{\sigma_r}^2$).
+Since there are no terms supported in the classes
+$KZ(g^0_{1,\lambda})^{-1}$ ($\lambda\in I_1$) on the left-hand side, there are
+none in $T(f_0)$ either, which implies $w^0=0$ by formula (7) (and
+Corollary 3.1.2). But since $T([\alpha,w^1])$ has no terms supported in the
+class $KZ\alpha^{-1}$, we have $c^0[\alpha,(-1)^{r+1}(r+1)y^r]=0$, whence
+$c^0=0$ since $r\leqslant p-2$. The same argument applied to $\beta^{-1}f$
+gives $c^1=0$. We therefore have $f=[\Id,v^0]+[\alpha,v^1]$ and
+$g([\Id,v^0]+[\alpha,v^1])-[\Id,v^0]-[\alpha,v^1]\in T(S_0)$ for all
+$g\in I(1)$. This easily implies $g([\Id,v^0])=[\Id,v^0]$ and
+$g([\alpha,v^1])=[\alpha,v^1]$, i.e.\ $v^0\in V_{\sigma_r}^{I(1)}$ and
+$\sigma_r(w)(v^1)\in V_{\sigma_r}^{I(1)}$, that is, finally,
+$v^0\in\Fpb\,x^r$ and $v^1\in\Fpb\,y^r$.
+\end{proof}
+
+\begin{rmk}{Remark 3.2.5}
+Theorem 3.2.4 is still true for $r=p-1$, as a consequence of the intertwining
+between $\indG\sigma_0/(T)$ and $\indG\sigma_{p-1}/(T)$: see the next section.
+\end{rmk}
+
+% ===============================================================
+\section{Proof of the main results}
+% ===============================================================
+
+\para{4.1.}
+
+\begin{thm}{Corollary 4.1.1}
+Assume $r\leqslant p-2$. The representation $\indG\sigma_r/(T)$ is
+irreducible.
+\end{thm}
+
+\begin{proof}
+Let $V\subset\indG\sigma_r/(T)$ be a non-zero sub-$G$-representation. Since
+$I(1)$ is a pro-$p$-group, $V^{I(1)}\neq0$ (cf.\ \cite{BL1} for instance) and
+by 3.2.4 there exists $(c^0,c^1)\in\Fpb^2\setminus\{(0,0)\}$ such that
+$c^0\cl{[\Id,x^r]}+c^1\cl{[\alpha,y^r]}\in V$. If $c^0=0$ (resp.\ $c^1=0$),
+then $V=\indG\sigma_r/(T)$, since $[\alpha,y^r]$ (resp.\ $[\Id,x^r]$)
+generates $\indG\sigma_r$ (because $\sigma_r$ is irreducible). Suppose
+$c^0\neq0$ and $c^1\neq0$. After rescaling, we may take $c^0=1$. If $r\neq0$,
+let $\lambda\in\Fp^\times$ be such that $\lambda^r\neq1$. We have:
+\[
+\begin{pmatrix}1&0\\0&[\lambda]\end{pmatrix}
+\bigl(\cl{[\Id,x^r]}+c^1\cl{[\alpha,y^r]}\bigr)\in V,
+\]
+that is:
+\begin{align*}
+&\cl{[\Id,x^r]}+\lambda^rc^1\cl{[\alpha,y^r]}\in V,\\
+&\cl{[\Id,x^r]}+c^1\cl{[\alpha,y^r]}\in V,
+\end{align*}
+from which we deduce $\cl{[\alpha,y^r]}\in V$. Hence again
+$V=\indG\sigma_r/(T)$. If $r=0$, for $\lambda\in I_1$ let $g_\lambda\in K$ be
+such that $g_\lambda\alpha KZ=g^0_{1,\lambda}KZ$. We have:
+\[
+\cl{[\Id,1]}+c^1\cl{[\alpha,1]}+\sum_{\lambda\in I_1}
+g_\lambda\bigl(\cl{[\Id,1]}+c^1\cl{[\alpha,1]}\bigr)\in V,
+\]
+that is:
+\[
+(p+1)\cl{[\Id,1]}+c^1\Bigl(\cl{[\alpha,1]}
++\sum_{\lambda\in I_1}\cl{[g^0_{1,\lambda},1]}\Bigr)
+=\cl{[\Id,1]}+c^1\,\cl{T([\Id,1])}=\cl{[\Id,1]}\in V,
+\]
+and $V$ is again everything.
+\end{proof}
+
+Let $\omega\colon\Qp^\times\to\Fpb^\times$ be the smooth character defined by
+$\omega(p)=1$ and $\omega(x)=\bar x$ if $x\in\Zp^\times$ ($\bar x$ is the
+reduction of $x$ modulo $p$).
+
+\begin{thm}{Proposition 4.1.2}
+Let $r\in\{0,\dots,p-1\}$. The sub-$KZ$-representation $\sigma'_r$ of
+\[
+\indG\sigma_{p-1-r}/(T)\otimes(\omega^r\circ\det)
+\]
+generated by the image of $[\alpha,y^{p-1-r}]$ is isomorphic to $\sigma_r$.
+\end{thm}
+
+\begin{proof}
+Let $\smat{a&b\\pc&d}\in I$ and $\lambda\in I_1\setminus\{0\}$. In the
+representation $(\indG\sigma_{p-1-r})\otimes(\omega^r\circ\det)$, a
+computation gives:
+\begin{equation}\tag{15}
+\begin{aligned}
+\begin{pmatrix}a&b\\pc&d\end{pmatrix}[\alpha,y^{p-1-r}]
+&=\bar a^r\bar d^r\Bigl[\alpha,\begin{pmatrix}a&pb\\c&d\end{pmatrix}
+y^{p-1-r}\Bigr]\\
+&=\bar a^r[\alpha,y^{p-1-r}]\\
+\begin{pmatrix}1&0\\\lambda&1\end{pmatrix}[\alpha,y^{p-1-r}]
+&=\Bigl[g^0_{1,\lambda^{-1}},
+\begin{pmatrix}0&-\lambda^{-1}\\\lambda&p\end{pmatrix}y^{p-1-r}\Bigr]\\
+&=(-\lambda)^r[g^0_{1,\lambda^{-1}},x^{p-1-r}]\\
+w[\alpha,y^{p-1-r}]&=(-1)^r[g^0_{1,0},x^{p-1-r}].
+\end{aligned}
+\end{equation}
+Since
+$K=\coprod_{\lambda\in I_1}\smat{1&0\\\lambda&1}I\amalg wI$, the underlying
+space $V_{\sigma'_r}$ of $\sigma'_r$ is therefore the image of
+$\bigoplus_{\lambda\in I_1}\Fpb[g^0_{1,\lambda},x^{p-1-r}]
+\oplus\Fpb[\alpha,y^{p-1-r}]$. Suppose first $r=0$. It follows from
+formula (7) and Lemmas 3.1.1 and 3.1.6 that
+\[
+\bigoplus_{\lambda\in I_1}\Fpb[g^0_{1,\lambda},x^{p-1}]
+\subset T(S^0_0)+\Fpb[\alpha,y^{p-1}]
+\]
+and $V_{\sigma'_0}$ is $1$-dimensional, generated by the image
+$\cl{[\alpha,y^{p-1}]}$ of $[\alpha,y^{p-1}]$. Hence $\sigma'_0$ is a
+character $(\det)^s$ for some $s\in\{0,\dots,p-2\}$. But since $I$ acts
+trivially on $\cl{[\alpha,y^{p-1}]}$ (cf.\ formula (15)), we have $s=0$ and
+$\sigma'_0=\sigma_0$. Now suppose $r\neq0$, i.e.\ $p-1-r\leqslant p-2$. Let
+$f\in(\indG\sigma_{p-1-r})\otimes(\omega^r\circ\det)$ be non-zero and
+supported in $S^0_0$. For reasons of support, we have:
+\[
+f\notin\sum_{\lambda\in I_1}\Fpb[g^0_{1,\lambda},x^{p-1-r}]
++\Fpb[\alpha,y^{p-1-r}]+T(S_0).
+\]
+We deduce:
+\[
+V_{\sigma'_r}\cap\bigl(\Fpb\,\cl{[\Id,x^{p-1-r}]}\oplus
+\Fpb\,\cl{[\alpha,y^{p-1-r}]}\bigr)=\Fpb\,\cl{[\alpha,y^{p-1-r}]}
+\]
+and therefore, by 3.2.4,
+$V_{\sigma'_r}^{I(1)}=\Fpb\,\cl{[\alpha,y^{p-1-r}]}$. Let
+$\sigma''_r\subset\sigma'_r$ be a non-zero sub-$K$-representation. We have
+$0\neq V_{\sigma''_r}^{I(1)}\subset V_{\sigma'_r}^{I(1)}
+=\Fpb\,\cl{[\alpha,y^{p-1-r}]}$, which implies
+$V_{\sigma''_r}^{I(1)}=\Fpb\,\cl{[\alpha,y^{p-1-r}]}$, hence
+$\sigma''_r\simeq\sigma'_r$ since $\Fpb\,\cl{[\alpha,y^{p-1-r}]}$ generates
+$\sigma'_r$. The representation $\sigma'_r$ is therefore irreducible. Let
+$c(\infty)\in\Fpb$ and $(c(\lambda))_{\lambda\in I_1}\in\Fpb^{\,p}$. By
+formula (7) and Lemmas 3.1.1 and 3.1.5, we have
+$c(\infty)[\alpha,y^{p-1-r}]+\sum_{\lambda\in I_1}c(\lambda)
+[g^0_{1,\lambda},x^{p-1-r}]\in T(S_0)$ if and only if the polynomial in $X$
+associated with $(c(\lambda))_{\lambda\in I_1}$ by Lemma 3.1.6 has degree
+$\leqslant p-1-r$ and has $c(\infty)$ as coefficient of $X^{p-1-r}$. Since
+the space of polynomials in $\Fpb[X]$ of degree $\leqslant p-1-r$ has
+dimension $p-r$, we obtain $\dim(V_{\sigma'_r})=p+1-(p-r)=r+1$. The
+classification of finite-dimensional irreducible representations of $K$ over
+$\Fpb$ (see \cite{BL2}) then forces $\sigma'_r\simeq\sigma_r\otimes(\det)^s$
+for some $s\in\{0,\dots,p-2\}$. The action of $\smat{a&0\\0&1}\in I$ on
+$\cl{[\alpha,y^{p-1-r}]}$ shows that we must have $s=0$, i.e.\
+$\sigma'_r\simeq\sigma_r$.
+\end{proof}
+
+\begin{thm}{Corollary 4.1.3}
+Let $r\in\{0,\dots,p-1\}$. There exists a \textup{(}unique\textup{)}
+$G$-equivariant isomorphism
+\[
+\psi_r\colon\frac{\indG\sigma_r}{T(\indG\sigma_r)}\isoto
+\frac{\indG\sigma_{p-1-r}}{T(\indG\sigma_{p-1-r})}\otimes(\omega^r\circ\det)
+\]
+such that $\psi_r\bigl(\cl{[\Id,x^r]}\bigr)=\cl{[\alpha,y^{p-1-r}]}$.
+\end{thm}
+
+\begin{proof}
+It follows from Proposition 4.1.2 and Frobenius reciprocity \cite{BL2} that
+sending $[\Id,x^r]$ to $\cl{[\alpha,y^{p-1-r}]}$ induces a surjective
+$G$-equivariant morphism
+\[
+\psi_r\colon\indG\sigma_r\twoheadto
+\frac{\indG\sigma_{p-1-r}}{(T)}\otimes(\omega^r\circ\det).
+\]
+Suppose first $r\notin\{0,p-1\}$. By 4.1.1,
+\[
+\frac{\indG\sigma_{p-1-r}}{(T)}\otimes(\omega^r\circ\det)
+\]
+is an irreducible supersingular quotient of $\indG\sigma_r$. By
+Theorem 2.7.1, $\psi_r$ necessarily factors through $\indG\sigma_r/(T)$, which
+is also irreducible, whence the result in this case. For $r=0$, we have:
+\begin{align*}
+\psi_0\bigl(T([\Id,1])\bigr)
+&=\psi_0\Bigl([\alpha,1]+\sum_{\lambda\in I_1}[g^0_{1,\lambda},1]\Bigr)\\
+&=\beta\psi_0([\Id,1])+\sum_{\lambda\in I_1}g^0_{1,\lambda}\psi_0([\Id,1])\\
+&=\cl{[w,y^{p-1}]}+\sum_{\lambda\in I_1}
+\cl{\Bigl[\begin{pmatrix}1&\lambda\\0&1\end{pmatrix},y^{p-1}\Bigr]}\\
+&=\cl{[\Id,x^{p-1}]}+
+\cl{\Bigl[\Id,\sum_{\lambda\in I_1}(\lambda x+y)^{p-1}\Bigr]}\\
+&=\cl{[\Id,x^{p-1}]}+
+\cl{\Bigl[\Id,\Bigl(\sum_{\lambda\in I_1}\lambda^{p-1}\Bigr)x^{p-1}\Bigr]}=0,
+\end{align*}
+so $\psi_0$ factors through $\indG\sigma_0/(T)$, which is irreducible, whence
+the result in this case. For $r=p-1$, we note that
+$\psi_{p-1}=\psi_0^{-1}$.
+\end{proof}
+
+\begin{thm}{Corollary 4.1.4}
+The representation $\indG\sigma_{p-1}/(T)$ is irreducible and:
+\[
+\Bigl(\frac{\indG\sigma_{p-1}}{(T)}\Bigr)^{I(1)}
+=\Fpb\,\cl{[\Id,x^{p-1}]}\oplus\Fpb\,\cl{[\alpha,y^{p-1}]}.
+\]
+\end{thm}
+
+\begin{proof}
+Follows from 4.1.1 and 4.1.3.
+\end{proof}
+
+Recall (cf.\ \cite{BL2}) that for every $r\in\{0,\dots,p-1\}$ we have:
+\begin{align*}
+\frac{\indG\sigma_r}{(T)}&\isoto\frac{\indG\sigma_r}{(T)}
+\otimes(\mu_{-1}\circ\det)\\
+\cl{[g,v]}&\longmapsto\mu_{-1}(\det(g))\,\cl{[g,v]}.
+\end{align*}
+
+\begin{thm}{Corollary 4.1.5}
+The only equivalences between the supersingular representations of
+$\GL_2(\Qp)$ are the following \textup{(}$r\in\{0,\dots,p-1\}$ and
+$\chi\colon\Qp^\times\to\Fpb^\times$\textup{)}:
+\begin{align*}
+\frac{\indG\sigma_r}{T(\indG\sigma_r)}\otimes(\chi\circ\det)
+&\isoto\frac{\indG\sigma_r}{T(\indG\sigma_r)}\otimes(\chi\mu_{-1}\circ\det),\\
+\frac{\indG\sigma_r}{T(\indG\sigma_r)}\otimes(\chi\circ\det)
+&\isoto\frac{\indG\sigma_{p-1-r}}{T(\indG\sigma_{p-1-r})}
+\otimes(\chi\omega^r\circ\det).
+\end{align*}
+\end{thm}
+
+\begin{proof}
+We have already constructed such equivalences; we must show that there are no
+others. Let $(r,r')\in\{0,\dots,p-1\}^2$ and $\chi,\chi'$ two characters such
+that:
+\[
+\frac{\indG\sigma_r}{(T)}\otimes(\chi\circ\det)\simeq
+\frac{\indG\sigma_{r'}}{(T)}\otimes(\chi'\circ\det).
+\]
+Twisting by $\chi^{-1}\circ\det$, we may assume $\chi=1$. We write
+$\chi'=\mu_{\lambda'}\omega^{s'}$ with $\lambda'\in\Fpb^\times$ and
+$s'\in\{0,\dots,p-2\}$. Equality of the central characters implies
+$\omega^r=\mu_{\lambda'^2}\omega^{r'+2s'}$, whence $\lambda'^2=1$, i.e.\
+$\lambda'\in\{-1,+1\}$, and we are reduced to:
+\[
+\frac{\indG\sigma_r}{(T)}\simeq
+\frac{\indG\sigma_{r'}}{(T)}\otimes(\omega^{s'}\circ\det)
+\]
+with $s'\in\{0,\dots,p-2\}$. Note that for $p=2$ this completes the proof.
+Suppose $p\neq2$ in what follows. By 3.2.4, we have
+$\cl{[\Id,x^r]}\mapsto c^0\cl{[\Id,x^{r'}]}+c^1\cl{[\alpha,y^{r'}]}$ for some
+$(c^0,c^1)\in\Fpb^2$. If $g=\smat{a&b\\pc&d}\in I$, we have:
+\[
+g\cl{[\Id,x^r]}=\bar a^r\cl{[\Id,x^r]},\quad
+g\cl{[\Id,x^{r'}]}=\bar a^{r'+s'}\bar d^{s'}\cl{[\Id,x^{r'}]}\quad\text{and}
+\quad g\cl{[\alpha,y^{r'}]}=\bar a^{s'}\bar d^{r'+s'}\cl{[\alpha,y^{r'}]}.
+\]
+If $c^0\neq0$ and $c^1\neq0$, this forces
+$\bar a^r=\bar a^{r'+s'}\bar d^{s'}=\bar a^{s'}\bar d^{r'+s'}$ for all
+$(\bar a,\bar d)\in(\Fp^\times)^2$, which implies $s'=0$ and
+$(r,r')\in\{(0,p-1),(p-1,0)\}$. If $c^1=0$, this forces
+$\bar a^r=\bar a^{r'+s'}\bar d^{s'}$, which implies $s'=0$ and $r=r'$ or
+$(r,r')\in\{(0,p-1),(p-1,0)\}$. If $c^0=0$, this forces
+$\bar a^r=\bar a^{s'}\bar d^{r'+s'}$, which implies $r'+s'\in\{0,p-1\}$ and
+either $s'=r$ or $(s',r)=(0,p-1)$. If $r'+s'=0$, then $s'=0$, $r'=0$ and $r=0$
+or $r=p-1$. If $r'+s'=p-1$ and $s'=0$, then $r'=p-1$ and $r=0$ or $r=p-1$.
+Finally, if $r'+s'=p-1$ and $s'\neq0$, then $s'=r$ and $r'=p-1-r$.
+\end{proof}
+
+\para{4.2.}
+We write $G_p=\Gal(\Qpb/\Qp)$ and $I_p$ for its inertia subgroup, and we
+normalize the local class field theory embedding
+$\iota\colon\Qp^\times\hookrightarrow G_p^{\mathrm{ab}}$ so that uniformizers
+are sent to geometric Frobenius elements. Via $\iota$, we identify the
+(smooth) characters of $\Qp^\times$ with values in $\Fpb^\times$ and the
+(finite) characters of $G_p^{\mathrm{ab}}$ with values in $\Fpb^\times$.
+
+\begin{thm}{Lemma 4.2.1}
+Let $\varepsilon\colon G_p^{\mathrm{ab}}\to\Zp^\times$ be the $p$-adic
+cyclotomic character and $\bar\varepsilon$ its reduction modulo $p$. We have
+$(\varepsilon\circ\iota)(p)=1$ and $\bar\varepsilon\circ\iota=\omega$.
+\end{thm}
+
+\begin{proof}
+A classical result of local class field theory (for the above
+normalization). See for instance \S4 of Chapter III of \cite{Ne}.
+\end{proof}
+
+Let $\omega_2\colon I_p\to\mu_{p^2-1}(\Qpb^\times)\subset\Fpb^\times$ be
+Serre's fundamental character of level $2$, defined by
+$\omega_2(g)=\bigl(g(p^{1/(p^2-1)})\bigr)/\bigl(p^{1/(p^2-1)}\bigr)$ if
+$g\in I_p$. We have $\omega_2^{p^2-1}=1$ and $\omega_2^{p+1}=\omega|_{I_p}$.
+For $s\in\{0,\dots,p\}$, we denote by $\ind(\omega_2^s)$ the unique
+$2$-dimensional irreducible representation of $G_p$ over $\Fpb$ with
+determinant $\omega^s$ and whose restriction to $I_p$ is
+$\omega_2^s\oplus\omega_2^{ps}$.
+
+\begin{thm}{Lemma 4.2.2}
+Let $(r,r')\in\{0,\dots,p-1\}^2$ and $\chi,\chi'\colon\Qp^\times\to\Fpb^\times$
+two \textup{(}smooth\textup{)} characters. Then
+$\bigl(\ind(\omega_2^{r+1})\bigr)\otimes\chi\simeq
+\bigl(\ind(\omega_2^{r'+1})\bigr)\otimes\chi'$ if and only if
+$(r',\chi')=(r,\chi)$ or $(r',\chi')=(r,\chi\mu_{-1})$ or
+$(r',\chi')=(p-1-r,\chi\omega^r)$ or $(r',\chi')=(p-1-r,\chi\mu_{-1}\omega^r)$.
+\end{thm}
+
+\begin{proof}
+We leave it to the reader to check that we do have isomorphisms for the given
+values of $(r',\chi')$. It remains to see that there are no others. Let
+$(r,r')$ and $(\chi,\chi')$ be such that
+$\bigl(\ind(\omega_2^{r+1})\bigr)\otimes\chi\simeq
+\bigl(\ind(\omega_2^{r'+1})\bigr)\otimes\chi'$. Twisting by $\chi^{-1}$, we
+may assume $\chi=1$. We write $\chi'=\mu_{\lambda'}\omega^{s'}$ with
+$\lambda'\in\Fpb^\times$ and $s'\in\{0,\dots,p-2\}$. Equality of the
+determinants implies $\omega^{r+1}=\mu_{\lambda'^2}\omega^{r'+1+2s'}$, whence
+$\lambda'^2=1$, i.e.\ $\lambda'\in\{-1,+1\}$, and we are reduced to
+$\ind(\omega_2^{r+1})\simeq\bigl(\ind(\omega_2^{r'+1})\bigr)\otimes\omega^{s'}$.
+Exchanging $r$ and $r'$ and replacing $s'$ by $p-1-s'$ if necessary, we may
+assume $r'\geqslant r$ and, restricting to $I_p$, we have
+$\omega_2^{r+1}=\omega_2^{r'+1+(p+1)s'}$ or
+$\omega_2^{r+1}=\omega_2^{pr'+p+(p+1)s'}$. The first case gives
+$p^2-1\mid r'-r+(p+1)s'$, which forces $r'=r$ and $s'=0$. The second case
+gives $p^2-1\mid(p+1)(r'+s')+p-1-(r'+r)$, which implies
+$p+1\mid p-1-(r'+r)$, which forces $r'+r=p-1$. Hence
+$p-1\mid p-1+(s'-r)$, which forces $s'-r\in\{-p+1,0\}$. If $s'-r=-p+1$, then
+$s'=0$, $r=p-1$ and $r'=0$. Otherwise $s'=r$ and $r'=p-1-r$.
+\end{proof}
+
+If $(\pi,V)$ is a smooth representation of $G$ or of $KZ$ on an $\Fpb$-vector
+space $V$, we denote by $(\pi^*,V)$ the representation given by
+$\pi^*(g)\cdot v\overset{\text{def}}{=}\pi({}^t\!g^{-1})\cdot v$ ($v\in V$,
+$g\in G$ or $KZ$, and ${}^t\!g$ denotes the transpose of $g$ in
+$G=\GL_2(\Qp)$). Recall that the Cartier dual of a representation of $G_p$ is
+its usual dual twisted by $\varepsilon$.
+
+\begin{thm}{Corollary 4.2.3}
+There exists a \textup{(}unique\textup{)} bijection between the isomorphism
+classes of supersingular representations of $\GL_2(\Qp)$ and the isomorphism
+classes of $2$-dimensional irreducible representations of $\Gal(\Qpb/\Qp)$
+over $\Fpb$ such that:
+\[
+\frac{\indG\sigma_r}{(T)}\otimes(\chi\circ\det)\longmapsto
+\bigl(\ind(\omega_2^{r+1})\bigr)\otimes\chi
+\]
+for all $r\in\{0,\dots,p-1\}$ and every character $\chi$. Moreover, this
+bijection sends $\bigl(\indG\sigma_r/(T)\bigr)^*$ to the Cartier dual of
+$\ind(\omega_2^{r+1})$.
+\end{thm}
+
+\begin{proof}
+For the first assertion, one must check that two supersingular
+representations in the list above are isomorphic if and only if the
+associated Galois representations are. This follows from 4.1.5 and 4.2.2. For
+the second assertion, it is clear from the definitions that the map
+$f\mapsto\bigl(g\mapsto f({}^t\!g^{-1})\bigr)$ induces a $G$-equivariant
+isomorphism:
+\[
+(\indG\sigma_r)^*\isoto\indG(\sigma_r^*)\simeq
+(\indG\sigma_r)\otimes(\omega^{-r}\circ\det).
+\]
+We spare the reader the verification that this isomorphism induces, on
+passing to the quotient,
+\[
+\Bigl(\frac{\indG\sigma_r}{(T)}\Bigr)^*\isoto
+\frac{\indG\sigma_r}{(T)}\otimes(\omega^{-r}\circ\det),
+\]
+which does correspond to the representation
+$\bigl(\ind(\omega_2^{-r-1})\bigr)\otimes\omega$.
+\end{proof}
+
+One can also define a correspondence (motivated by the results of \cite{Br})
+that includes the $2$-dimensional semisimple representations of $G_p$:
+
+\begin{dfn}{Definition 4.2.4}
+Let $r\in\{0,\dots,p-1\}$, $\lambda\in\Fpb$,
+$\chi\colon\Qp^\times\to\Fpb^\times$ a smooth character, and $[p-3-r]$ the
+unique integer in $\{0,\dots,p-2\}$ congruent to $p-3-r$ modulo $p-1$. We
+call `semisimple modulo $p$ correspondence for $\GL_2(\Qp)$' the following
+correspondence between isomorphism classes of $2$-dimensional semisimple
+representations of $\Gal(\Qpb/\Qp)$ over $\Fpb$ and certain isomorphism
+classes of smooth semisimple representations of $\GL_2(\Qp)$ over $\Fpb$:
+
+(i) if $\lambda=0$:
+\[
+\bigl(\ind(\omega_2^{r+1})\bigr)\otimes\chi\longleftrightarrow
+\frac{\indG\sigma_r}{(T)}\otimes\chi
+\]
+
+(ii) if $\lambda\neq0$:
+\[
+\begin{pmatrix}\omega^{r+1}\mu_\lambda&0\\0&\mu_{\lambda^{-1}}\end{pmatrix}
+\otimes\chi\longleftrightarrow
+\Bigl(\frac{\indG\sigma_r}{(T-\lambda)}\Bigr)^{ss}\otimes\chi\oplus
+\Bigl(\frac{\indG\sigma_{[p-3-r]}}{(T-\lambda^{-1})}\otimes\omega^{r+1}
+\Bigr)^{ss}\otimes\chi
+\]
+where `$ss$' means `semisimplification'.
+\end{dfn}
+
+We have written $\chi$ instead of $\chi\circ\det$ to lighten the statement.
+Recall that
+\[
+\frac{\indG\sigma_r}{(T-\lambda)}\qquad\text{and}\qquad
+\frac{\indG\sigma_{[p-3-r]}}{(T-\lambda^{-1})}
+\]
+are generically irreducible (see \S2.7) and that, given the chosen
+normalization, the unramified character $\mu_\lambda$ on the $G_p$ side sends
+the arithmetic Frobenius to $\lambda^{-1}$. We leave it to the reader to check,
+using Theorem 2.7.1 (and Corollary 4.2.3), that the existence of an
+isomorphism between representations of $\GL_2(\Qp)$ in this list implies the
+existence of an isomorphism between the associated Galois representations, and
+vice versa. This ensures that the correspondence in 4.2.4 is well defined.
+
+\begin{rmk}{Remark 4.2.5}
+It is shown in \cite{Br} that the somewhat strange representations of
+$\GL_2(\Qp)$ that appear in Definition 4.2.4, namely the representations
+\[
+\Bigl(\frac{\indG\sigma_r}{(T-\lambda)}\Bigr)^{ss}\oplus
+\Bigl(\frac{\indG\sigma_{[p-3-r]}}{(T-\lambda^{-1})}\otimes\omega^{r+1}
+\Bigr)^{ss},
+\]
+also arise as (semisimplified) reductions modulo $p$ of simple $p$-adic
+representations of $\GL_2(\Qp)$, which is the main reason for introducing
+them. Generically, these representations have an interpretation in terms of
+parabolic inductions (cf.\ \cite{BL2}):
+\begin{align*}
+\frac{\indG\sigma_r}{(T-\lambda)}&\simeq
+\ind_B^G(\mu_{\lambda^{-1}}\otimes\omega^r\mu_\lambda)\\
+\frac{\indG\sigma_{[p-3-r]}}{(T-\lambda^{-1})}\otimes\omega^{r+1}&\simeq
+\ind_B^G\bigl((\omega^r\mu_\lambda)\omega\otimes(\mu_{\lambda^{-1}})
+\omega^{-1}\bigr)
+\end{align*}
+where $B$ denotes the Borel subgroup of $G$. Note that these are precisely the
+principal series that `one would like to be intertwined but which are not in
+$\ell=p$'.
+\end{rmk}
+
+\begin{rmk}{Remark 4.2.6}
+Suppose $F=\Fp((t))$, $\varpi=t$, and consider the representation
+$\indG\sigma_0/(T)=\indG1/(T)$. Then, at least for $p>2$, one can show that
+the image of the element
+\[
+X^0_n=\sum_{\mu\in I_{n-1}}\sum_{\lambda\in I_1}
+\lambda[g^0_{n,\mu+t^{n-1}\lambda},1]
+\]
+is invariant under $I(1)$ when $n\geqslant3$. This implies that $(\indG\sigma_0/(T))^{I(1)}$ is
+infinite-dimensional. Suppose $F=\mathbf{Q}_{p^f}$ (the unique unramified
+extension of $\Qp$ of degree $f$) with $f>1$, $\varpi=p$, and consider again
+$\indG1/(T)$. Then, at least for $p>2$, one can show that the image of the
+element
+\[
+X^0_n=\sum_{\mu\in I_{n-1}}\sum_{\lambda\in I_1}
+\lambda[g^0_{n,\mu+p^{n-1}\lambda},1]
+\]
+is invariant under $I(1)$ when $n\geqslant2$. This implies that
+$(\indG\sigma_0/(T))^{I(1)}$ is again of infinite dimension. The reason why
+the induction of \S3.2 yields nothing in this case is that $\sum_{\lambda\in\kres}\lambda^{p-1}=0$ as soon as
+$\kres\neq\Fp$.
+\end{rmk}
+
+% ===============================================================
+\begin{thebibliography}{9}
+% ===============================================================
+
+\bibitem{BL1}
+L.~Barthel and R.~Livn\'e, \emph{Modular representations of $\GL_2$ of a local
+field: the ordinary, unramified case}, J.~Number Theory \textbf{55} (1995),
+1--27.
+
+\bibitem{BL2}
+L.~Barthel and R.~Livn\'e, \emph{Irreducible modular representations of
+$\GL_2$ of a local field}, Duke Math.~J. \textbf{75} (1994), 261--292.
+
+\bibitem{Br}
+C.~Breuil, \emph{Sur quelques repr\'esentations modulaires et $p$-adiques de
+$\GL_2(\Qp)$:~II}, J.~Inst. Math. Jussieu \textbf{2} (2003), 23--58.
+
+\bibitem{Ne}
+J.~Neukirch, \emph{Class Field Theory}, Springer, Berlin, 1986.
+
+\bibitem{Se1}
+J.-P.~Serre, \emph{Arbres, amalgames, $\SL_2$}, Ast\'erisque \textbf{46},
+Soc. Math. de France, 1983.
+
+\bibitem{Se2}
+J.-P.~Serre, \emph{Corps locaux}, 3rd edn, Hermann, Paris, 1968.
+
+\bibitem{Se3}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des
+courbes elliptiques}, Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{Vi1}
+M.-F.~Vign\'eras, \emph{Correspondance de Langlands semi-simple pour
+$\GL_n(F)$ modulo $\ell\neq p$}, Invent. Math. \textbf{144} (2001), 177--223.
+
+\bibitem{Vi2}
+M.-F.~Vign\'eras, \emph{Representations modulo $p$ of the $p$-adic group
+$\mathrm{GL}(2,F)$}, preprint, 2001.
+
+\end{thebibliography}
+
+\end{document}
